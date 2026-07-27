@@ -1,53 +1,105 @@
+import json
+import re
+from urllib.parse import urljoin
+
 from framework import BaseSpider, CrawlResult
 from framework.models import money_to_cents
 
 
+def parse_attrs(tag_text):
+    return dict(re.findall(r'([\w-]+)="([^"]*)"', tag_text))
+
+
 class CandidateSpider(BaseSpider):
-    platform = "replace_with_platform_region"
-
-    # Add site-specific headers here when needed.
-    default_headers = {
-        **BaseSpider.default_headers,
-        "referer": "replace_with_site_homepage",
-    }
-
-    def iter_category_seeds(self, input_seeds):
-        """
-        Return category/list-page seeds.
-
-        You may use seeds.json directly, or fetch homepage/navigation here and
-        generate category seeds dynamically.
-        """
-        return input_seeds
+    platform = "demo_shop_gb"
 
     def parse_list(self, html_text, seed, final_url):
-        """
-        Parse a category/list/search page and return product detail seeds.
+        product_seeds = []
+        for match in re.finditer(
+            r'<a\s+([^>]*class="product-card"[^>]*)>(.*?)</a>', html_text, re.S
+        ):
+            attrs = parse_attrs(match.group(1))
 
-        Return a list like:
-        [
-            {
-                "product_id": "...",
-                "product_url": "https://...",
-                "product_name": "...",
-                "category_id": seed.get("category_id", ""),
-                "category_name": seed.get("category_name", "")
-            }
-        ]
-        """
-        raise NotImplementedError("Please implement list-page product discovery")
+            raw_href = attrs.get("href", "")
+            product_url = urljoin(final_url, raw_href)
+
+            product_seeds.append(
+                {
+                    "product_id": attrs.get("data-product-id", ""),
+                    "product_url": product_url,
+                    "product_name": attrs.get(
+                        "data-product-name",
+                        re.sub(r"<.*?>", "", match.group(2)).strip(),
+                    ),
+                    "fixture": attrs.get("data-fixture", ""),
+                    "category_id": seed.get("category_id", ""),
+                    "category_name": seed.get("category_name", ""),
+                }
+            )
+        return product_seeds
 
     def parse_product(self, html_text, seed, final_url):
-        """
-        Parse one product detail page.
+        match = re.search(
+            r'<script id="__PRODUCT_DATA__" type="application/json">(.*?)</script>',
+            html_text,
+            re.S,
+        )
+        if not match:
+            raise ValueError("product data script not found")
+        product = json.loads(match.group(1))
 
-        Return:
-            CrawlResult(spu=[...], skc=[...], sku=[...])
 
-        See examples/static_shop_spider.py for a small runnable reference.
-        """
-        raise NotImplementedError("Please implement product parsing logic")
+        price = money_to_cents(product["price"])
+        original_price = money_to_cents(product.get("original_price"))
 
-    @staticmethod
-    def price_to_cents(value):
-        return money_to_cents(value)
+
+        colors = product.get("colors") or []
+
+        main_images = colors[0]["images"] if colors else []
+        spu_images = [urljoin(final_url, img) for img in main_images]
+        spu = [
+            {
+                "id": str(product["id"]),              
+                "title": product["title"],
+                "description": product.get("description", ""),
+                "images": json.dumps(spu_images),        
+                "vendor": product.get("brand", ""),     
+                "product_type": product.get("product_type", ""),
+                "url": urljoin(final_url, product["url"]),
+            }
+        ]
+
+        skc = []
+        sku = []
+        for color in colors:
+            skc_id = f'{product["id"]}_{color["id"]}'
+
+            color_images = color.get("images") or main_images
+            skc_images = [urljoin(final_url, img) for img in color_images]
+            skc_main_image = skc_images[0] if skc_images else ""
+
+            skc.append(
+                {
+                    "id": skc_id,                        
+                    "spu_id": str(product["id"]),
+                    "color": color["name"],              
+                    "image": skc_main_image,
+                }
+            )
+
+            sizes = color.get("sizes") or ["no size"]
+            for size in sizes:
+                sku.append(
+                    {
+                        "id": f"{skc_id}_{size}",          
+                        "skc_id": skc_id,
+                        "spu_id": str(product["id"]),
+                        "size": size,                      
+                        "price": price,
+                        "compare_at_price": original_price,
+                        "available": True,               
+                        "sku_code": "",                   
+                    }
+                )
+
+        return CrawlResult(spu=spu, skc=skc, sku=sku)
