@@ -1,0 +1,6 @@
+{"stage":"list","seed":{"category_id":"daily-new.html","category_name":"NEW IN","category_url":"https://evaless.com/daily-new.html"},"error":"RuntimeError('parse_list returned no product seeds')"}
+{"stage":"list","seed":{"category_id":"new-in-4","category_name":"NEW ARRIVALS","category_url":"https://evaless.com/collections/new-in-4?oquery=--7------&page=2"},"error":"RuntimeError('parse_list returned no product seeds')"}
+{"stage":"list","seed":{"category_id":"new-in-4","category_name":"NEW ARRIVALS","category_url":"https://evaless.com/collections/new-in-4?oquery=--7------&page=3"},"error":"RuntimeError('parse_list returned no product seeds')"}
+{"stage":"list","seed":{"category_id":"sweaters-5","category_name":"SWEATERS","category_url":"https://evaless.com/collections/sweaters-5"},"error":"RuntimeError('parse_list returned no product seeds')"}
+{"stage":"list","seed":{"category_id":"sweatshirt","category_name":"SWEATSHIRT","category_url":"https://evaless.com/collections/sweatshirt"},"error":"RuntimeError('parse_list returned no product seeds')"}
+{"stage":"list","seed":{"category_id":"dress-3","category_name":"DRESS","category_url":"https://evaless.com/collections/dress-3"},"error":"RuntimeError('parse_list returned no product seeds')"}
