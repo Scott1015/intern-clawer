@@ -1,11 +1,11 @@
 {
   "platform": "evaless_com",
-  "version": "20260727 17:31",
-  "category_seed_count": 34,
-  "product_seed_count": 806,
-  "success_count": 572,
-  "failed_count": 240,
-  "spu_count": 572,
-  "skc_count": 685,
-  "sku_count": 3628
+  "version": "20260728 10:43",
+  "category_seed_count": 1,
+  "product_seed_count": 0,
+  "success_count": 0,
+  "failed_count": 1,
+  "spu_count": 0,
+  "skc_count": 0,
+  "sku_count": 0
 }
