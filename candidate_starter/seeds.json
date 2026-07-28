@@ -1,8 +1,7 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "evaless-sitemap-products",
+    "category_name": "Evaless Products Sitemap",
+    "category_url": "https://evaless.com/sitemap-products.xml"
   }
 ]
