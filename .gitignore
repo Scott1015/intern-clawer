@@ -4,4 +4,5 @@ __pycache__/
 *.pyc
 output_demo/
 output_*/
+.drission_profile/
 .DS_Store
