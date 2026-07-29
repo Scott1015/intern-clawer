@@ -1,8 +1,12 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "mini-dresses",
+    "category_name": "Mini Dresses",
+    "category_url": "https://yohers.com/collections/mini-dresses"
+  },
+  {
+    "category_id": "midi-dresses",
+    "category_name": "Midi Dresses",
+    "category_url": "https://yohers.com/collections/midi-dresses"
   }
 ]
