@@ -1,8 +1,12 @@
-[
+ [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "jeans",
+    "category_name": "Jeans",
+    "category_url": "https://theraggedpriest.com/collections/jeans"
+  },
+  {
+    "category_id": "bottoms",
+    "category_name": "Bottoms",
+    "category_url": "https://theraggedpriest.com/collections/bottoms"
   }
 ]
