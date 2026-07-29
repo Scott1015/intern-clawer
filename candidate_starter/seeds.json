@@ -1,8 +1,23 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "SHOP",
+    "category_name": "SHOP",
+    "category_url": "https://api-r3.tagalys.com/v2/collections/91953528890",
+    "fixture": ""
+  },{
+    "category_id": "NEW",
+    "category_name": "NEW",
+    "category_url": "https://api-r3.tagalys.com/v2/collections/91966079034",
+    "fixture": ""
+  },{
+    "category_id": "THE BLARE",
+    "category_name": "THE BLARE",
+    "category_url": "https://api-r3.tagalys.com/v2/collections/302424424619",
+    "fixture": ""
+  },{
+    "category_id": "SALE",
+    "category_name": "SALE",
+    "category_url": "https://api-r3.tagalys.com/v2/collections/81415569466",
+    "fixture": ""
   }
 ]

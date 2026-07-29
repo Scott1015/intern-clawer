@@ -61,7 +61,17 @@ python validate_output.py --output output
 
 ## 输出摘要
 
-粘贴 `output/run_summary.json` 内容。
+{
+  "platform": "demo_shop_gb",
+  "version": "20260728 23:25",
+  "category_seed_count": 4,
+  "product_seed_count": 79,
+  "success_count": 78,
+  "failed_count": 1,
+  "spu_count": 78,
+  "skc_count": 468,
+  "sku_count": 468
+}
 
 ## 说明
 

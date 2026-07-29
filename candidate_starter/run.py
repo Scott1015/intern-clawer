@@ -58,14 +58,16 @@ def main():
 
     with JsonlExporter(str(output_dir)) as exporter:
         product_seeds = []
+        products = []
         seen_products = set()
 
         for seed in category_seeds:
             try:
-                response = spider.fetch_seed(seed)
+                response = spider.fetch_seed(seed, params=seed.get("params"))
                 if response.status_code != 200:
                     raise RuntimeError(f"unexpected list status_code={response.status_code}")
-                discovered = spider.parse_list(response.text, seed, response.url)
+                discovered, product = spider.parse_list(response.text, seed, response.url)
+                products.extend(product)
                 if not discovered:
                     raise RuntimeError("parse_list returned no product seeds")
                 for product_seed in discovered:
@@ -97,7 +99,8 @@ def main():
                 response = spider.fetch_seed(seed)
                 if response.status_code != 200:
                     raise RuntimeError(f"unexpected detail status_code={response.status_code}")
-                result = spider.parse_product(response.text, seed, response.url)
+                product = next((x for x in products if x["id"] == seed["product_id"]), None)
+                result = spider.parse_product(response.text, seed, response.url, product)
                 result = spider.normalize_result(result, version)
                 if not result.spu or not result.skc or not result.sku:
                     raise RuntimeError("empty spu/skc/sku result")

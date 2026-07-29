@@ -23,6 +23,7 @@ class HttpClient:
 
             response = requests.get(
                 url,
+                params=kwargs.get("params"),
                 headers=headers,
                 timeout=kwargs.get("timeout", self.timeout),
                 impersonate=kwargs.get("impersonate", self.impersonate),
