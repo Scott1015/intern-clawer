@@ -1,11 +1,11 @@
 {
   "platform": "yohers_gb",
-  "version": "20260729 15:35",
+  "version": "20260729 16:05",
   "category_seed_count": 5,
-  "product_seed_count": 60,
-  "success_count": 59,
-  "failed_count": 1,
-  "spu_count": 59,
-  "skc_count": 69,
-  "sku_count": 434
+  "product_seed_count": 208,
+  "success_count": 206,
+  "failed_count": 2,
+  "spu_count": 206,
+  "skc_count": 219,
+  "sku_count": 1340
 }

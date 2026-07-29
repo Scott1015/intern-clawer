@@ -3,6 +3,7 @@ import re
 from urllib.parse import urlparse
 
 from framework import BaseSpider, CrawlResult
+from framework.http import SimpleResponse
 from framework.models import money_to_cents
 
 
@@ -15,7 +16,7 @@ class CandidateSpider(BaseSpider):
 
     platform = "yohers_gb"
     base_url = "https://yohers.com"
-    currency = "USD"
+    currency = "GBP"
     list_page_limit = 250   # Shopify max per page
     max_list_pages = 2      # at least 2 pages per collection
 
@@ -39,6 +40,18 @@ class CandidateSpider(BaseSpider):
     # ------------------------------------------------------------------
     #  List-page parsing  (Shopify collections API)
     # ------------------------------------------------------------------
+
+    def fetch_seed(self, seed):
+        """Skip the HTML fetch — parse_list / parse_product use the
+        Shopify JSON API directly and don't need the HTML body.  Keeping
+        the fixture path for local demo / testing.
+        """
+        if seed.get("fixture"):
+            return self.http.from_fixture(seed["fixture"], self.project_dir)
+        url = seed.get("category_url") or seed.get("list_url") or seed.get("product_url")
+        if not url:
+            raise ValueError("seed must contain category_url, list_url, product_url, or fixture")
+        return SimpleResponse(status_code=200, url=url, text="", headers={})
 
     def parse_list(self, html_text, seed, final_url):
         """Discover product seeds from a Shopify collection via JSON API.
@@ -181,16 +194,17 @@ class CandidateSpider(BaseSpider):
             skc_id = f"{spu_id}_{self._slugify(color)}"
             cv_ids = set(v["id"] for v in color_variants)
 
-            # --- SKC images ---
+            # --- SKC images (only variant-specific; no blanket sharing) ---
             skc_images = []
             skc_main = ""
             for img in images:
                 vids = set(img.get("variant_ids", []))
-                if not vids or vids & cv_ids:
+                if vids and vids & cv_ids:
                     skc_images.append(img["src"])
-                    # first matching colour-specific image → SKC main
-                    if vids and vids & cv_ids and not skc_main:
+                    if not skc_main:
                         skc_main = img["src"]
+            # Fallback: if the store didn't tag any images to this colour,
+            # use the SPU-level image set so the SKC is never empty.
             if not skc_images:
                 skc_images = list(all_image_urls)
             if not skc_main:
@@ -233,15 +247,22 @@ class CandidateSpider(BaseSpider):
                 else:
                     sku_image = skc_main
 
-                # Stock status: the product detail API may not include
-                # "available"; leave empty when unknown.
+                # Stock status: prefer "available", fall back to
+                # inventory_quantity when the field is missing.
                 available = v.get("available")
+                inventory_qty = v.get("inventory_quantity")
                 if available is True:
                     stock_status = "in_stock"
                 elif available is False:
                     stock_status = "out_of_stock"
+                elif inventory_qty is not None:
+                    stock_status = "in_stock" if inventory_qty > 0 else "out_of_stock"
                 else:
                     stock_status = ""
+
+                stock_count = ""
+                if inventory_qty is not None and isinstance(inventory_qty, (int, float)):
+                    stock_count = str(int(inventory_qty))
 
                 sku_list.append({
                     "spu_id": spu_id,
@@ -253,7 +274,7 @@ class CandidateSpider(BaseSpider):
                     "sku_currency_unit": self.currency,
                     "sku_through_price": compare_price,
                     "sku_stock_status": stock_status,
-                    "sku_stock_count": "",
+                    "sku_stock_count": stock_count,
                 })
 
         # -- edge case: no SKC / SKU created ---------------------------
