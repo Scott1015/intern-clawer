@@ -32,7 +32,7 @@ class BaseSpider:
         """
         return input_seeds
 
-    def fetch_seed(self, seed: Dict[str, Any]):
+    def fetch_seed(self, seed: Dict[str, Any], params: Dict[str, Any] = None):
         if seed.get("fixture"):
             return self.http.from_fixture(seed["fixture"], self.project_dir)
         url = seed.get("category_url") or seed.get("list_url") or seed.get("product_url")
@@ -40,6 +40,7 @@ class BaseSpider:
             raise ValueError("seed must contain category_url, list_url, product_url, or fixture")
         return self.http.get(
             url,
+            params=params,
             headers=self.default_headers,
             timeout=self.timeout,
             impersonate=self.impersonate,
