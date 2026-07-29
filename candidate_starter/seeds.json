@@ -1,8 +1,4 @@
 [
-  {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
-  }
+    "https://www.lavechic.com/ja/collections/new-in",
+    "https://www.lavechic.com/ja/collections/sale"
 ]
