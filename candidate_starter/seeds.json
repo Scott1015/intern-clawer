@@ -1,8 +1,8 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "new-in-4",
+    "category_name": "NEW IN",
+    "category_url": "https://evaless.com/collections/new-in-4?oquery=--7------",
+    "platform": "evaless_us"
   }
 ]
