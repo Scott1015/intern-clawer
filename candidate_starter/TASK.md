@@ -6,8 +6,8 @@
 
 ## 目标站点
 
-- 平台名：`replace_with_platform_region`
-- 站点地址：`replace_with_site_homepage`
+- 平台名：`yohers_gb`
+- 站点地址：`https://yohers.com/`
 - 起始入口：见 `seeds.json`
 
 ## 必须实现

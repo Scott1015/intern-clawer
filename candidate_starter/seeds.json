@@ -1,8 +1,27 @@
 [
   {
-    "category_id": "demo-dresses",
+    "category_id": "dresses",
     "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_url": "https://yohers.com/collections/dresses"
+  },
+  {
+    "category_id": "new-arrival",
+    "category_name": "New Arrival",
+    "category_url": "https://yohers.com/collections/new-arrival"
+  },
+  {
+    "category_id": "set",
+    "category_name": "Sets",
+    "category_url": "https://yohers.com/collections/set"
+  },
+  {
+    "category_id": "tops",
+    "category_name": "Tops",
+    "category_url": "https://yohers.com/collections/tops"
+  },
+  {
+    "category_id": "bottoms",
+    "category_name": "Bottoms",
+    "category_url": "https://yohers.com/collections/bottoms"
   }
 ]
