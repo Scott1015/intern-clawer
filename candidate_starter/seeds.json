@@ -1,8 +1,8 @@
 [
   {
-    "category_id": "shop",
+    "category_id": "all",
     "category_name": "All Products",
-    "category_url": "https://routewerks.cc/collections/shop",
-    "list_api_url": "https://routewerks.cc/collections/shop/products.json?limit=250"
+    "category_url": "https://routewerks.cc/collections/all",
+    "list_api_url": "https://routewerks.cc/collections/all/products.json?limit=250"
   }
 ]

@@ -59,8 +59,9 @@ class CandidateSpider(BaseSpider):
     }
 
     def iter_category_seeds(self, input_seeds: List[Dict[str, Any]]) -> Iterable[Dict[str, Any]]:
-        # The supplied seed is the Shop collection, which currently contains
-        # all products sold by the store.  Keep this method explicit so adding
+        # The supplied seed is Shopify's all-products collection.  It includes
+        # products such as gift cards that are intentionally absent from the
+        # store's merchandising collection. Keep this explicit so adding
         # another collection to seeds.json remains supported by the runner.
         return input_seeds
 
