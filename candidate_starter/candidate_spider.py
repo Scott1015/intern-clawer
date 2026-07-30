@@ -353,8 +353,13 @@ class CandidateSpider(BaseSpider):
             if any(word in name for word in ("color", "colour", "style", "finish")):
                 color_index = index
                 break
-        if color_index is None and len(options) == 1 and str(options[0].get("name", "")).lower() not in {"title", "default title"}:
-            color_index = 0
+        if color_index is None and len(options) == 1:
+            option_name = str(options[0].get("name", "")).lower()
+            is_specification = any(
+                word in option_name for word in ("size", "value", "amount", "denomination")
+            )
+            if option_name not in {"title", "default title"} and not is_specification:
+                color_index = 0
 
         groups = {}
         for variant in variants:
@@ -368,7 +373,8 @@ class CandidateSpider(BaseSpider):
     def _variant_size(self, product: Dict[str, Any], variant: Dict[str, Any]) -> str:
         options = self._option_definitions(product)
         for index, option in enumerate(options):
-            if "size" in str(option.get("name") or "").lower():
+            option_name = str(option.get("name") or "").lower()
+            if any(word in option_name for word in ("size", "value", "amount", "denomination")):
                 return str(variant.get(f"option{index + 1}") or "no size")
         return "no size"
 
