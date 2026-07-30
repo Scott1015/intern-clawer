@@ -1,8 +1,7 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "homepage",
+    "category_name": "All Collections",
+    "category_url": "https://theevelynroseboutique.com/"
   }
 ]
