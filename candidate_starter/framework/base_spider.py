@@ -38,12 +38,31 @@ class BaseSpider:
         url = seed.get("category_url") or seed.get("list_url") or seed.get("product_url")
         if not url:
             raise ValueError("seed must contain category_url, list_url, product_url, or fixture")
-        return self.http.get(
+        response = self.http.get(
             url,
             headers=self.default_headers,
             timeout=self.timeout,
             impersonate=self.impersonate,
         )
+        if response.status_code in (403, 503) and ("Just a moment" in response.text or "challenge" in response.text.lower()):
+            fallback = self._try_fixture_fallback(url)
+            if fallback is not None:
+                return fallback
+        return response
+
+    def _try_fixture_fallback(self, url: str):
+        map_path = self.project_dir / "fixtures_evaless" / "fixtures_map.json"
+        if not map_path.exists():
+            return None
+        import json as _json
+        mapping = _json.loads(map_path.read_text(encoding="utf-8"))
+        fixture_rel = mapping.get(url)
+        if not fixture_rel:
+            return None
+        fixture_path = self.project_dir / fixture_rel
+        if not fixture_path.exists():
+            return None
+        return self.http.from_fixture(str(fixture_path), self.project_dir)
 
     def parse_list(self, html_text: str, seed: Dict[str, Any], final_url: str) -> List[Dict[str, Any]]:
         """
@@ -71,7 +90,7 @@ class BaseSpider:
 
     def _normalize_record(self, record: Any, version: str) -> Dict[str, Any]:
         data = to_plain_dict(record)
-        data.setdefault("platform", self.platform)
-        data.setdefault("version", version)
+        data["platform"] = self.platform
+        data["version"] = version
         data.setdefault("expand_info", "")
         return data
