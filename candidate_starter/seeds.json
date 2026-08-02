@@ -1,8 +1,32 @@
 [
+    {
+    "category_id": "new-arrivals",
+    "category_name": "New Arrivals",
+    "category_url": "https://evaless.com/collections/new-in-4?oquery=--7------"
+  },
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "shirt",
+    "category_name": "Shirt",
+    "category_url": "https://evaless.com/collections/shirt?oquery=--7------"
+  },
+  {
+    "category_id": "pants",
+    "category_name": "Pants",
+    "category_url": "https://evaless.com/collections/pan?oquery=--7------"
+  },
+  {
+    "category_id": "sweaters",
+    "category_name": "Sweaters",
+    "category_url": "https://evaless.com/collections/sweaters-5"
+  },
+   {
+    "category_id": "sweatshirt",
+    "category_name": "Dress",
+    "category_url": "https://evaless.com/collections/sweatshirt"
+  },
+   {
+    "category_id": "dress",
+    "category_name": "Dress",
+    "category_url": "https://evaless.com/collections/dress-3"
   }
 ]
