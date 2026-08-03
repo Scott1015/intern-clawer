@@ -1,8 +1,7 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "all-products",
+    "category_name": "All Products",
+    "category_url": "https://zemurea.com/products.json"
   }
 ]
