@@ -16,9 +16,9 @@ class CandidateSpider(BaseSpider):
 
     platform = "yohers_gb"
     base_url = "https://yohers.com"
-    currency = "GBP"
-    list_page_limit = 250   # Shopify max per page
-    max_list_pages = 2      # at least 2 pages per collection
+    default_currency = "USD"       # fallback when API doesn't declare currency
+    list_page_limit = 250          # Shopify max per page
+    max_list_pages = 2             # at least 2 pages per collection
 
     default_headers = {
         **BaseSpider.default_headers,
@@ -135,6 +135,9 @@ class CandidateSpider(BaseSpider):
         if not product:
             raise ValueError(f"Empty product data for {handle}")
 
+        # -- currency detection (not hardcoded) --------------------------
+        currency = self._detect_currency(product)
+
         spu_id = str(product["id"])
         title = product.get("title", "")
         product_url = f"{self.base_url}/products/{product['handle']}"
@@ -180,7 +183,7 @@ class CandidateSpider(BaseSpider):
             "spu_main_image_url": main_image,
             "spu_pic_list": all_image_urls,
             "spu_discounted_price": spu_price,
-            "spu_currency_unit": self.currency,
+            "spu_currency_unit": currency,
             "spu_brand_info": product.get("vendor", ""),
             "spu_detail_description": product.get("body_html", ""),
             "spu_through_price": spu_compare,
@@ -224,7 +227,7 @@ class CandidateSpider(BaseSpider):
                 "skc_main_image_url": skc_main,
                 "skc_pic_list": skc_images,
                 "skc_discounted_price": skc_price,
-                "skc_currency_unit": self.currency,
+                "skc_currency_unit": currency,
                 "skc_through_price": skc_compare,
             })
 
@@ -271,7 +274,7 @@ class CandidateSpider(BaseSpider):
                     "sku_size": size,
                     "sku_image_url": sku_image,
                     "sku_discounted_price": price,
-                    "sku_currency_unit": self.currency,
+                    "sku_currency_unit": currency,
                     "sku_through_price": compare_price,
                     "sku_stock_status": stock_status,
                     "sku_stock_count": stock_count,
@@ -288,7 +291,7 @@ class CandidateSpider(BaseSpider):
                 "skc_main_image_url": main_image,
                 "skc_pic_list": all_image_urls,
                 "skc_discounted_price": spu_price,
-                "skc_currency_unit": self.currency,
+                "skc_currency_unit": currency,
                 "skc_through_price": None,
             })
             sku_list.append({
@@ -298,7 +301,7 @@ class CandidateSpider(BaseSpider):
                 "sku_size": "no size",
                 "sku_image_url": main_image,
                 "sku_discounted_price": spu_price,
-                "sku_currency_unit": self.currency,
+                "sku_currency_unit": currency,
                 "sku_through_price": None,
                 "sku_stock_status": "",
                 "sku_stock_count": "",
@@ -309,6 +312,31 @@ class CandidateSpider(BaseSpider):
     # ------------------------------------------------------------------
     #  Helpers
     # ------------------------------------------------------------------
+
+    def _detect_currency(self, product):
+        """Detect currency from Shopify product JSON.
+
+        Checks (in order):
+          1. ``currency`` field at product level
+          2. ``presentment_prices`` inside the first variant
+          3. falls back to ``self.default_currency``
+        """
+        # 1) explicit product-level currency
+        if product.get("currency"):
+            return product["currency"]
+
+        # 2) presentment_prices from the first variant
+        variants = product.get("variants", [])
+        if variants:
+            pp_list = variants[0].get("presentment_prices")
+            if pp_list and len(pp_list) > 0:
+                p_info = pp_list[0].get("price") or {}
+                cc = p_info.get("currency_code")
+                if cc:
+                    return cc
+
+        # 3) fallback
+        return self.default_currency
 
     @staticmethod
     def _extract_handle(url):
