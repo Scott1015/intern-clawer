@@ -23,14 +23,30 @@ class CandidateSpider(BaseSpider):
         "referer": "https://zemurea.com/",
     }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._detail_fetch_count = 0
+        self._parsed_product_count = 0
+
     def iter_category_seeds(self, input_seeds):
+        print(f"[Zemurea] 分类入口数量：{len(input_seeds)}", flush=True)
         return input_seeds
 
     def fetch_seed(self, seed):
+        # 商品详情页比 sitemap 更容易触发限流，这里控制请求节奏。
         if seed.get("product_url"):
+            self._detail_fetch_count += 1
+            print(
+                f"[Zemurea] 正在抓取第 {self._detail_fetch_count} 个商品："
+                f"{self._handle_from_url(seed.get('product_url', ''))}",
+                flush=True,
+            )
             time.sleep(0.8)
+        else:
+            print(f"[Zemurea] 正在抓取列表入口：{seed.get('category_url') or seed.get('list_url')}", flush=True)
         response = super().fetch_seed(seed)
         if response.status_code == 429:
+            print("[Zemurea] 遇到 429 限流，等待 2 秒后重试", flush=True)
             time.sleep(2)
             response = super().fetch_seed(seed)
         return response
@@ -38,15 +54,20 @@ class CandidateSpider(BaseSpider):
     def parse_list(self, html_text, seed, final_url):
         product_seeds = []
 
+        # Zemurea 会在公开的 Shopify 产品 sitemap 中暴露商品详情页 URL。
         if "<urlset" in html_text:
             product_seeds.extend(self._parse_sitemap_products(html_text, seed))
 
+        # 保留 HTML 解析兜底，后续如果入口换成分类页也能发现商品链接。
         if not product_seeds:
             product_seeds.extend(self._parse_html_product_links(html_text, seed, final_url))
 
-        return list(self._dedupe_by_url(product_seeds))
+        deduped = list(self._dedupe_by_url(product_seeds))
+        print(f"[Zemurea] 列表解析完成，发现商品数量：{len(deduped)}", flush=True)
+        return deduped
 
     def parse_product(self, html_text, seed, final_url):
+        # xcotton_pp_variants 是详情页里的 Shopify 商品与变体数据块。
         product = self._extract_shopify_product(html_text)
         if not product:
             raise ValueError("Zemurea product data block not found")
@@ -66,6 +87,7 @@ class CandidateSpider(BaseSpider):
         currency = self._currency_from_html(html_text)
         description = self._clean_description(product.get("description") or product.get("content") or "")
 
+        # SPU 是商品主层级，记录标题、标准 URL、品牌、图片和价格。
         spu = [
             {
                 "spu_id": spu_id,
@@ -89,6 +111,7 @@ class CandidateSpider(BaseSpider):
         if not grouped_variants:
             grouped_variants = OrderedDict([("Default", [])])
 
+        # SKC 按颜色分组，SKU 对应具体的 Shopify 变体/尺码。
         for color, color_variants in grouped_variants.items():
             skc_id = f"{spu_id}_{self._slugify(color)}"
             color_images = self._images_for_variants(color_variants) or images or [main_image]
@@ -146,6 +169,12 @@ class CandidateSpider(BaseSpider):
                     }
                 )
 
+        self._parsed_product_count += 1
+        print(
+            f"[Zemurea] 已解析第 {self._parsed_product_count} 个商品："
+            f"{spu_id} -> {len(skc)} 个 SKC，{len(sku)} 个 SKU",
+            flush=True,
+        )
         return CrawlResult(spu=spu, skc=skc, sku=sku)
 
     @staticmethod
