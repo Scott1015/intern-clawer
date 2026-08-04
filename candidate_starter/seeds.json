@@ -1,8 +1,8 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "all",
+    "category_name": "All Products",
+    "category_url": "https://routewerks.cc/collections/all",
+    "list_api_url": "https://routewerks.cc/products.json?limit=250"
   }
 ]
