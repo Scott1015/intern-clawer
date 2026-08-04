@@ -1,9 +1,9 @@
 """Route Werks Shopify product crawler.
 
-The store exposes Shopify's public collection and product JSON endpoints.  The
-collection endpoint is used for discovery so that products which are not shown
-on the home page are included, while the product endpoint preserves the full
-variant and image data needed for SPU/SKC/SKU output.
+The store exposes Shopify's public global-products and product-detail JSON
+endpoints. The global endpoint is used for discovery so discontinued products
+omitted from collections are included, while the detail endpoint is preferred
+for the full variant and image data needed for SPU/SKC/SKU output.
 """
 
 import hashlib
@@ -11,7 +11,7 @@ import json
 import re
 from html import unescape
 from typing import Any, Dict, Iterable, List
-from urllib.parse import urljoin
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
@@ -21,6 +21,8 @@ from framework.models import money_to_cents
 
 
 SITE_ROOT = "https://routewerks.cc"
+LIST_PAGE_LIMIT = 250
+MAX_LIST_PAGES = 100
 
 
 def absolute_url(value: str, base_url: str = SITE_ROOT) -> str:
@@ -58,11 +60,14 @@ class CandidateSpider(BaseSpider):
         "accept": "application/json,text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
     }
 
+    def __init__(self, project_dir: str):
+        super().__init__(project_dir)
+        self._product_cache: Dict[str, Dict[str, Any]] = {}
+
     def iter_category_seeds(self, input_seeds: List[Dict[str, Any]]) -> Iterable[Dict[str, Any]]:
-        # The supplied seed is Shopify's all-products collection.  It includes
-        # products such as gift cards that are intentionally absent from the
-        # store's merchandising collection. Keep this explicit so adding
-        # another collection to seeds.json remains supported by the runner.
+        # The category URL documents the storefront entry. Its list_api_url is
+        # Shopify's global products feed, which also includes discontinued
+        # records omitted from every collection.
         return input_seeds
 
     def fetch_seed(self, seed: Dict[str, Any]) -> SimpleResponse:
@@ -71,15 +76,82 @@ class CandidateSpider(BaseSpider):
         if seed.get("fixture"):
             return super().fetch_seed(seed)
 
-        url = seed.get("product_api_url") or seed.get("list_api_url")
-        if url:
-            return self.http.get(
-                url,
+        if seed.get("list_api_url"):
+            return self._fetch_all_product_pages(seed["list_api_url"])
+
+        if seed.get("product_api_url"):
+            response = self.http.get(
+                seed["product_api_url"],
                 headers=self.default_headers,
                 timeout=self.timeout,
                 impersonate=self.impersonate,
             )
+            if response.status_code == 200:
+                return response
+
+            # Shopify's global products endpoint can expose complete records
+            # for discontinued products whose canonical detail page is 404.
+            # Keep those records in the crawl instead of silently losing them.
+            cached_product = self._product_cache.get(str(seed.get("product_id") or ""))
+            if response.status_code in {404, 410} and cached_product:
+                seed["detail_source"] = "products_json_fallback"
+                seed["detail_status_code"] = response.status_code
+                return SimpleResponse(
+                    status_code=200,
+                    url=seed.get("product_url") or response.url,
+                    text=json.dumps({"product": cached_product}, ensure_ascii=False),
+                    headers={"content-type": "application/json; charset=utf-8"},
+                )
+            return response
+
         return super().fetch_seed(seed)
+
+    def _fetch_all_product_pages(self, list_api_url: str) -> SimpleResponse:
+        """Fetch every page from Shopify's global products endpoint."""
+
+        parts = urlsplit(list_api_url)
+        base_params = dict(parse_qsl(parts.query, keep_blank_values=True))
+        try:
+            limit = int(base_params.get("limit", LIST_PAGE_LIMIT))
+        except (TypeError, ValueError):
+            limit = LIST_PAGE_LIMIT
+        limit = max(1, min(limit, LIST_PAGE_LIMIT))
+        base_params["limit"] = str(limit)
+        base_params.pop("page", None)
+
+        all_products = []
+        last_response = None
+        for page in range(1, MAX_LIST_PAGES + 1):
+            params = dict(base_params)
+            params["page"] = str(page)
+            page_url = urlunsplit(
+                (parts.scheme, parts.netloc, parts.path, urlencode(params), parts.fragment)
+            )
+            last_response = self.http.get(
+                page_url,
+                headers=self.default_headers,
+                timeout=self.timeout,
+                impersonate=self.impersonate,
+            )
+            if last_response.status_code != 200:
+                return last_response
+
+            payload = json.loads(last_response.text)
+            page_products = payload.get("products", []) if isinstance(payload, dict) else []
+            if not isinstance(page_products, list):
+                raise ValueError("Shopify products response has no products list")
+            all_products.extend(page_products)
+            if len(page_products) < limit:
+                break
+        else:
+            raise RuntimeError(f"product pagination exceeded {MAX_LIST_PAGES} pages")
+
+        return SimpleResponse(
+            status_code=200,
+            url=list_api_url,
+            text=json.dumps({"products": all_products}, ensure_ascii=False),
+            headers=(last_response.headers if last_response else {"content-type": "application/json"}),
+        )
 
     def parse_list(self, html_text: str, seed: Dict[str, Any], final_url: str) -> List[Dict[str, Any]]:
         """Parse Shopify collection JSON, with an HTML product-link fallback."""
@@ -97,6 +169,7 @@ class CandidateSpider(BaseSpider):
                 product_id = str(product.get("id") or "").strip()
                 if not handle or not product_id:
                     continue
+                self._product_cache[product_id] = product
                 product_url = absolute_url(f"/products/{handle}")
                 product_seeds.append(
                     {
@@ -180,6 +253,12 @@ class CandidateSpider(BaseSpider):
         through_prices = [item for item in through_prices if item is not None and item > 0]
         currency = self._currency(variants)
         description = self._description(product.get("body_html", ""))
+        source_info: Any = ""
+        if seed.get("detail_source"):
+            source_info = {
+                "detail_source": seed["detail_source"],
+                "detail_status_code": seed.get("detail_status_code"),
+            }
 
         spu = [
             {
@@ -193,6 +272,7 @@ class CandidateSpider(BaseSpider):
                 "spu_through_price": min(through_prices) if through_prices else None,
                 "spu_brand_info": str(product.get("vendor") or "Route Werks"),
                 "spu_detail_description": description,
+                "expand_info": source_info,
             }
         ]
 
@@ -223,6 +303,7 @@ class CandidateSpider(BaseSpider):
                     "skc_currency_unit": currency,
                     "skc_through_price": min(group_through) if group_through else None,
                     "skc_detail_description": description,
+                    "expand_info": source_info,
                 }
             )
 
@@ -262,6 +343,7 @@ class CandidateSpider(BaseSpider):
                         ),
                         "sku_stock_count": inventory_quantity,
                         "sku_attrs": self._variant_attrs(product, variant),
+                        "expand_info": source_info,
                     }
                 )
 

@@ -3,6 +3,6 @@
     "category_id": "all",
     "category_name": "All Products",
     "category_url": "https://routewerks.cc/collections/all",
-    "list_api_url": "https://routewerks.cc/collections/all/products.json?limit=250"
+    "list_api_url": "https://routewerks.cc/products.json?limit=250"
   }
 ]
