@@ -27,9 +27,6 @@ from framework.http import SimpleResponse
 from crawler_utils import concurrent_fetch
 
 
-# ===================================================================
-# 通用小工具函数（独立出来，逻辑更直白）
-# ===================================================================
 def clean_html(raw_html):
     """去掉 HTML 标签，返回纯文本描述"""
     if not raw_html:
@@ -164,9 +161,6 @@ class CandidateSpider(BaseSpider):
         )
         print(f"[预取] 完成，成功缓存 {len(self._detail_cache)}/{len(uniq)} 条")
 
-    # ---------------------------------------------------------------
-    # 1. 动态发现所有列表页（Shopify 分页 API）
-    # ---------------------------------------------------------------
     def iter_category_seeds(self, input_seeds):
         """
         覆盖默认行为，通过 Shopify /products.json API 动态生成分页种子。
@@ -202,9 +196,6 @@ class CandidateSpider(BaseSpider):
                 print(f"[警告] 获取第 {page} 页失败：{e}")
                 break
 
-    # ---------------------------------------------------------------
-    # 2. 解析列表页（Shopify products JSON 响应）
-    # ---------------------------------------------------------------
     def parse_list(self, html_text, seed, final_url):
         """
         解析 /products.json 响应，返回每个商品的详情 JSON URL 作为产品种子。
@@ -233,9 +224,6 @@ class CandidateSpider(BaseSpider):
         self._product_seeds.extend(product_seeds)
         return product_seeds
 
-    # ---------------------------------------------------------------
-    # 3. 解析商品详情（Shopify product JSON → SPU / SKC / SKU）
-    # ---------------------------------------------------------------
     def parse_product(self, html_text, seed, final_url):
         """
         解析 /products/{handle}.json，生成 SPU / SKC / SKU 三层数据。
@@ -335,9 +323,6 @@ class CandidateSpider(BaseSpider):
 
         return CrawlResult(spu=[spu_record], skc=skc_records, sku=sku_records)
 
-    # ------------------------------------------------------------------
-    # 辅助：从 variant 中读取指定位置的 option 值（颜色或尺码）
-    # ------------------------------------------------------------------
     def read_option(self, variant, position, default_value):
         if position is None:
             return default_value
@@ -347,9 +332,6 @@ class CandidateSpider(BaseSpider):
             return default_value
         return value
 
-    # ------------------------------------------------------------------
-    # 辅助：构建 SPU 记录
-    # ------------------------------------------------------------------
     def build_spu(self, product_id, title, detail_url, main_image,
                   image_list, brand, description, variant_list):
         # 收集所有售价，取最低价作为 SPU 展示价
@@ -381,9 +363,6 @@ class CandidateSpider(BaseSpider):
             "spu_brand_info": brand,
             "spu_detail_description": description,
         }
-    # ------------------------------------------------------------------
-    # 辅助：构建 SKC 记录，返回 (skc_id, 该颜色的图片列表)
-    # ------------------------------------------------------------------
     def build_skc(self, product_id, title, detail_url, color_name,
                   variants_of_color, image_id_to_url, all_images, skc_records):
         # 生成稳定颜色 ID
@@ -427,9 +406,6 @@ class CandidateSpider(BaseSpider):
         })
         return skc_id, color_images
 
-    # ------------------------------------------------------------------
-    # 辅助：为一个颜色下的所有 variant 生成 SKU 记录
-    # ------------------------------------------------------------------
     def build_skus(self, product_id, skc_id, skc_images, size_position,
                    variants_of_color, image_id_to_url, sku_records):
         skc_main_image = ""
