@@ -5,3 +5,4 @@ __pycache__/
 output_demo/
 output_*/
 .DS_Store
+.idea/
