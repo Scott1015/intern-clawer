@@ -1,8 +1,87 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "all",
+    "category_name": "All Products",
+    "category_url": "https://shapeez.com/collections/all"
+  },
+  {
+    "category_id": "new",
+    "category_name": "New",
+    "category_url": "https://shapeez.com/collections/new"
+  },
+  {
+    "category_id": "best-sellers",
+    "category_name": "Best Sellers",
+    "category_url": "https://shapeez.com/collections/best-sellers"
+  },
+  {
+    "category_id": "pullon-back-smoothing-bras-bralettes",
+    "category_name": "Back-Smoothing Bra Styles",
+    "category_url": "https://shapeez.com/collections/pullon-back-smoothing-bras-bralettes"
+  },
+  {
+    "category_id": "underwire-back-smoothing-bras",
+    "category_name": "Underwire Back-Smoothing Bras",
+    "category_url": "https://shapeez.com/collections/underwire-back-smoothing-bras"
+  },
+  {
+    "category_id": "wireless-bra-styles",
+    "category_name": "Wireless Bra Styles",
+    "category_url": "https://shapeez.com/collections/wireless-bra-styles"
+  },
+  {
+    "category_id": "foamcup-bras-bralettes",
+    "category_name": "Foam Cup Bras & Bralettes",
+    "category_url": "https://shapeez.com/collections/foamcup-bras-bralettes"
+  },
+  {
+    "category_id": "minimizer",
+    "category_name": "Non-Foam Minimizer",
+    "category_url": "https://shapeez.com/collections/minimizer"
+  },
+  {
+    "category_id": "tank-style-bras-bralettes",
+    "category_name": "Tank Style Back",
+    "category_url": "https://shapeez.com/collections/tank-style-bras-bralettes"
+  },
+  {
+    "category_id": "full-coverage-tshirt-bras",
+    "category_name": "Short Styles",
+    "category_url": "https://shapeez.com/collections/full-coverage-tshirt-bras"
+  },
+  {
+    "category_id": "sports-bra-bralettes",
+    "category_name": "Sports Bras & Bralettes",
+    "category_url": "https://shapeez.com/collections/sports-bra-bralettes"
+  },
+  {
+    "category_id": "slips",
+    "category_name": "Slips",
+    "category_url": "https://shapeez.com/collections/slips"
+  },
+  {
+    "category_id": "panteez-collection",
+    "category_name": "Panteez Collection",
+    "category_url": "https://shapeez.com/collections/panteez-collection"
+  },
+  {
+    "category_id": "womens-bamboo-pajama-sets-loungwear",
+    "category_name": "Women's Bamboo Pajamas & Lounge Wear",
+    "category_url": "https://shapeez.com/collections/womens-bamboo-pajama-sets-loungwear"
+  },
+  {
+    "category_id": "bra-accessories-adhesive-nipple-covers",
+    "category_name": "Bra Accessories & Nipple Covers",
+    "category_url": "https://shapeez.com/collections/bra-accessories-adhesive-nipple-covers"
+  },
+  {
+    "category_id": "sale",
+    "category_name": "Sale",
+    "category_url": "https://shapeez.com/collections/sale"
+  },
+  {
+    "category_id": "bundle-saving",
+    "category_name": "Bundle & Save",
+    "category_url": "https://shapeez.com/collections/bundle-saving"
   }
 ]
