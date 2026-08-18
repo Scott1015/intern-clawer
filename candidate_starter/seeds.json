@@ -1,8 +1,227 @@
 [
   {
-    "category_id": "demo-dresses",
-    "category_name": "Dresses",
-    "category_url": "https://example.test/collections/dresses",
-    "fixture": "examples/fixtures/category.html"
+    "category_id": "new-arrivals",
+    "category_name": "New Arrivals",
+    "category_url": "https://www.baublebar.com/collections/new-arrivals"
+  },
+  {
+    "category_id": "best-sellers",
+    "category_name": "Best Sellers",
+    "category_url": "https://www.baublebar.com/collections/best-sellers"
+  },
+  {
+    "category_id": "fashion-jewelry",
+    "category_name": "Jewelry",
+    "category_url": "https://www.baublebar.com/collections/fashion-jewelry"
+  },
+  {
+    "category_id": "necklaces",
+    "category_name": "Necklaces",
+    "category_url": "https://www.baublebar.com/collections/necklaces"
+  },
+  {
+    "category_id": "bracelets",
+    "category_name": "Bracelets",
+    "category_url": "https://www.baublebar.com/collections/bracelets"
+  },
+  {
+    "category_id": "earrings",
+    "category_name": "Earrings",
+    "category_url": "https://www.baublebar.com/collections/earrings"
+  },
+  {
+    "category_id": "rings",
+    "category_name": "Rings",
+    "category_url": "https://www.baublebar.com/collections/rings"
+  },
+  {
+    "category_id": "anklets",
+    "category_name": "Anklets",
+    "category_url": "https://www.baublebar.com/collections/anklets"
+  },
+  {
+    "category_id": "beaded-jewelry",
+    "category_name": "Beaded Jewelry",
+    "category_url": "https://www.baublebar.com/collections/beaded-jewelry"
+  },
+  {
+    "category_id": "pearl-jewelry",
+    "category_name": "Pearl Jewelry",
+    "category_url": "https://www.baublebar.com/collections/pearl-jewelry"
+  },
+  {
+    "category_id": "demi-fine-jewelry",
+    "category_name": "Demi-Fine Jewelry",
+    "category_url": "https://www.baublebar.com/collections/demi-fine-jewelry"
+  },
+  {
+    "category_id": "name-initial-jewelry",
+    "category_name": "Custom Jewelry",
+    "category_url": "https://www.baublebar.com/collections/name-initial-jewelry"
+  },
+  {
+    "category_id": "custom-necklaces",
+    "category_name": "Custom Necklaces",
+    "category_url": "https://www.baublebar.com/collections/custom-necklaces"
+  },
+  {
+    "category_id": "custom-bracelets",
+    "category_name": "Custom Bracelets",
+    "category_url": "https://www.baublebar.com/collections/custom-bracelets"
+  },
+  {
+    "category_id": "custom-rings",
+    "category_name": "Custom Rings",
+    "category_url": "https://www.baublebar.com/collections/custom-rings"
+  },
+  {
+    "category_id": "all-custom",
+    "category_name": "Accessories",
+    "category_url": "https://www.baublebar.com/collections/all-custom"
+  },
+  {
+    "category_id": "tote-bags",
+    "category_name": "Totes",
+    "category_url": "https://www.baublebar.com/collections/tote-bags"
+  },
+  {
+    "category_id": "custom-phone-cases",
+    "category_name": "Phone Cases",
+    "category_url": "https://www.baublebar.com/collections/custom-phone-cases"
+  },
+  {
+    "category_id": "bead-craft-kits",
+    "category_name": "Bead & Craft Kits",
+    "category_url": "https://www.baublebar.com/collections/bead-craft-kits"
+  },
+  {
+    "category_id": "bag-charms",
+    "category_name": "Bag Charms",
+    "category_url": "https://www.baublebar.com/collections/bag-charms"
+  },
+  {
+    "category_id": "custom-blankets-throws",
+    "category_name": "Blankets",
+    "category_url": "https://www.baublebar.com/collections/custom-blankets-throws"
+  },
+  {
+    "category_id": "personalized-hair-brushes",
+    "category_name": "Hair Brushes",
+    "category_url": "https://www.baublebar.com/collections/personalized-hair-brushes"
+  },
+  {
+    "category_id": "personalized-picture-frames",
+    "category_name": "Picture Frames",
+    "category_url": "https://www.baublebar.com/collections/personalized-picture-frames"
+  },
+  {
+    "category_id": "varsity-collection",
+    "category_name": "Varsity",
+    "category_url": "https://www.baublebar.com/collections/varsity-collection"
+  },
+  {
+    "category_id": "minibar",
+    "category_name": "Kids",
+    "category_url": "https://www.baublebar.com/collections/minibar"
+  },
+  {
+    "category_id": "kids-gifts",
+    "category_name": "Kids Gifts",
+    "category_url": "https://www.baublebar.com/collections/kids-gifts"
+  },
+  {
+    "category_id": "minibar-kids-jewelry",
+    "category_name": "Kids Jewelry",
+    "category_url": "https://www.baublebar.com/collections/minibar-kids-jewelry"
+  },
+  {
+    "category_id": "childrens-blankets",
+    "category_name": "Kids Blankets",
+    "category_url": "https://www.baublebar.com/collections/childrens-blankets"
+  },
+  {
+    "category_id": "disney",
+    "category_name": "Fan Shop (Disney)",
+    "category_url": "https://www.baublebar.com/collections/disney"
+  },
+  {
+    "category_id": "disney-jewelry",
+    "category_name": "Disney Jewelry",
+    "category_url": "https://www.baublebar.com/collections/disney-jewelry"
+  },
+  {
+    "category_id": "collegiate-collection",
+    "category_name": "Collegiate",
+    "category_url": "https://www.baublebar.com/collections/collegiate-collection"
+  },
+  {
+    "category_id": "mlb-jewelry",
+    "category_name": "MLB",
+    "category_url": "https://www.baublebar.com/collections/mlb-jewelry"
+  },
+  {
+    "category_id": "nfl",
+    "category_name": "NFL",
+    "category_url": "https://www.baublebar.com/collections/nfl"
+  },
+  {
+    "category_id": "peanuts-snoopy-jewelry",
+    "category_name": "Peanuts",
+    "category_url": "https://www.baublebar.com/collections/peanuts-snoopy-jewelry"
+  },
+  {
+    "category_id": "all-sale-jewelry",
+    "category_name": "Sale",
+    "category_url": "https://www.baublebar.com/collections/all-sale-jewelry"
+  },
+  {
+    "category_id": "waterproof-water-resistant-jewelry",
+    "category_name": "Waterproof Jewelry",
+    "category_url": "https://www.baublebar.com/collections/waterproof-water-resistant-jewelry"
+  },
+  {
+    "category_id": "tennis-bracelets-necklaces",
+    "category_name": "Tennis Jewelry",
+    "category_url": "https://www.baublebar.com/collections/tennis-bracelets-necklaces"
+  },
+  {
+    "category_id": "wedding-jewelry",
+    "category_name": "Bridal Jewelry",
+    "category_url": "https://www.baublebar.com/collections/wedding-jewelry"
+  },
+  {
+    "category_id": "halloween-jewelry",
+    "category_name": "Halloween Jewelry",
+    "category_url": "https://www.baublebar.com/collections/halloween-jewelry"
+  },
+  {
+    "category_id": "evil-eye-jewelry",
+    "category_name": "Evil Eye Jewelry",
+    "category_url": "https://www.baublebar.com/collections/evil-eye-jewelry"
+  },
+  {
+    "category_id": "mixed-metals",
+    "category_name": "Mixed Metals",
+    "category_url": "https://www.baublebar.com/collections/mixed-metals"
+  },
+  {
+    "category_id": "silver-jewelry",
+    "category_name": "Silver Jewelry",
+    "category_url": "https://www.baublebar.com/collections/silver-jewelry"
+  },
+  {
+    "category_id": "bubble-jewelry",
+    "category_name": "Bubble Font Jewelry",
+    "category_url": "https://www.baublebar.com/collections/bubble-jewelry"
+  },
+  {
+    "category_id": "the-icon-shop",
+    "category_name": "Novelty Motifs",
+    "category_url": "https://www.baublebar.com/collections/the-icon-shop"
+  },
+  {
+    "category_id": "birthstone-jewelry",
+    "category_name": "Birthstone Jewelry",
+    "category_url": "https://www.baublebar.com/collections/birthstone-jewelry"
   }
 ]
